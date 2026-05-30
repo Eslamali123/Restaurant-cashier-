@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBQ Biriani Corner</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#161410;--card:#252018;--card2:#1e1a14;
+  --gold:#c8963c;--gold2:#e8b04a;--gold3:#fff0cc;
+  --green:#1e5c38;--green2:#2e8c54;--green3:#3ab868;
+  --red:#7a1818;--red2:#c03030;--red3:#ff6060;
+  --blue:#1a3a6a;--blue2:#2a6aee;--blue3:#88bbff;
+  --purple:#2a1850;--purple2:#7a40d0;--purple3:#c090ff;
+  --orange:#6a2808;--orange2:#d06020;--orange3:#ffaa66;
+  --teal:#0a4040;--teal2:#1a8a7a;--teal3:#40d0c0;
+  --text:#f0e8d8;--muted:#907860;--muted2:#c0a880;
+  --border:#302820;--border2:#483828;--selected:#3d2e10;
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+/* ── TOP BAR ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--card2);border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:20}
+.topbar-left{display:flex;flex-direction:column}
+.topbar .date{color:var(--muted2);font-size:11px}
+.topbar .title{color:var(--gold2);font-size:17px;font-weight:900;letter-spacing:.5px}
+.topbar-right{display:flex;gap:8px}
+.tb-stat{background:var(--card);border-radius:8px;padding:5px 10px;text-align:center;border:1px solid var(--border2)}
+.tb-stat .tv{font-size:14px;font-weight:700;color:var(--gold2)}
+.tb-stat .tl{font-size:10px;color:var(--muted)}
+/* ── CATS ── */
+.cats{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;background:var(--card2);border-bottom:1px solid var(--border)}
+.cats::-webkit-scrollbar{display:none}
+.cat-btn{padding:7px 16px;border-radius:20px;border:none;cursor:pointer;font-size:13px;font-weight:700;white-space:nowrap;background:var(--card);color:var(--text);font-family:'Inter',sans-serif;transition:all .2s;border:1px solid var(--border)}
+.cat-btn.active{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+/* ── ADD ITEM ── */
+.add-item-section{margin:10px 14px}
+.add-toggle{width:100%;background:var(--card);border:1px dashed var(--gold);color:var(--gold);padding:10px;border-radius:10px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:space-between;font-family:'Inter',sans-serif}
+.add-form{background:var(--card);border-radius:10px;padding:12px;margin-top:6px;border:1px solid var(--border2);display:none}
+.add-form.open{display:block}
+.inp{width:100%;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:9px 12px;border-radius:8px;margin-bottom:8px;font-size:14px;font-family:'Inter',sans-serif}
+.inp:focus{outline:none;border-color:var(--gold)}
+.inp option{background:var(--bg)}
+/* ── MENU ── */
+.cat-label{margin:10px 14px 4px}
+.cat-label span{display:inline-block;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;color:#fff}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 14px}
+.menu-item{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:16px 10px;cursor:pointer;transition:all .15s;text-align:center;position:relative;overflow:hidden}
+.menu-item::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,150,60,.06),transparent);pointer-events:none}
+.menu-item:active{transform:scale(.97)}
+.menu-item:hover{border-color:var(--gold);background:#2e2518}
+.menu-item .mn{font-size:13px;font-weight:700;margin-bottom:6px;line-height:1.3}
+.menu-item .mp{color:var(--gold2);font-size:17px;font-weight:900}
+.menu-item .mp span{font-size:11px;color:var(--muted);font-weight:400}
+/* DELETE X on menu items */
+.menu-item .del-menu{position:absolute;top:4px;right:4px;background:rgba(180,30,30,.8);color:#fff;border:none;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.menu-item:hover .del-menu{opacity:1}
+/* ── ORDER ── */
+.order-section{padding:8px 14px 20px}
+.order-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.order-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.order-badge{background:var(--gold);color:#1a1a1a;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.order-meta{display:flex;gap:8px;margin-bottom:10px}
+.order-id{background:var(--card);border:1px solid var(--border2);color:var(--gold);padding:9px 14px;border-radius:8px;font-weight:700;font-size:14px;white-space:nowrap}
+.order-items{margin-bottom:10px;min-height:30px}
+.order-empty{color:var(--muted);text-align:center;padding:24px 0;font-size:13px;border:1px dashed var(--border2);border-radius:10px}
+.order-item{display:flex;align-items:center;background:var(--card);border-radius:10px;padding:9px 10px;margin-bottom:6px;gap:7px;border:1px solid var(--border)}
+.order-item .item-info{flex:1}
+.iname{font-size:13px;font-weight:700}
+.iprice{font-size:12px;color:var(--muted)}
+.qty-ctrl{display:flex;align-items:center;gap:5px}
+.qb{border:none;width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;transition:all .15s}
+.qb.minus{background:rgba(180,40,40,.25);color:var(--red3)}
+.qb.minus:hover{background:var(--red2);color:#fff}
+.qb.plus{background:rgba(40,160,80,.2);color:var(--green3)}
+.qb.plus:hover{background:var(--green2);color:#fff}
+.qty-num{min-width:22px;text-align:center;font-weight:700;font-size:15px}
+.del-btn{background:rgba(180,40,40,.3);color:var(--red3);border:none;width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.del-btn:hover{background:var(--red2);color:#fff}
+/* ── TOTALS ── */
+.order-totals{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--border2)}
+.total-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px}
+.total-main{display:flex;justify-content:space-between;font-size:18px;font-weight:700;color:var(--gold2);padding-top:6px;border-top:1px dashed var(--border2);margin-top:4px}
+/* ── PAY TYPE ── */
+.section-label{font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.pay-type-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.pt-btn{padding:10px 4px;border-radius:10px;border:2px solid transparent;cursor:pointer;font-size:11px;font-weight:700;text-align:center;font-family:'Inter',sans-serif;transition:all .15s;line-height:1.5}
+.pt-btn:active{transform:scale(.96)}
+.pt-btn.active-pt{border-color:#fff!important;box-shadow:0 0 12px rgba(255,255,255,.15);transform:scale(1.04)}
+.pt-paid{background:rgba(46,140,84,.25);color:var(--green3);border-color:var(--green2)}
+.pt-unpaid{background:rgba(192,48,48,.2);color:var(--red3);border-color:var(--red2)}
+.pt-petty{background:rgba(200,150,60,.15);color:var(--gold2);border-color:var(--gold)}
+.pt-free{background:rgba(26,138,122,.2);color:var(--teal3);border-color:var(--teal2)}
+.pt-discount{background:rgba(122,64,208,.2);color:var(--purple3);border-color:var(--purple2)}
+.pt-credit{background:rgba(208,96,32,.2);color:var(--orange3);border-color:var(--orange2)}
+.discount-row{display:flex;gap:8px;margin-bottom:10px;align-items:center;background:var(--card);border-radius:8px;padding:8px 12px;border:1px solid var(--purple2)}
+.discount-lbl{font-size:12px;color:var(--purple3);white-space:nowrap;font-weight:700}
+.discount-inp{flex:1;background:transparent;border:none;color:var(--text);padding:2px 6px;font-size:15px;font-weight:700;font-family:'Inter',sans-serif}
+.discount-inp:focus{outline:none}
+/* ── PARTIAL PAY ── */
+.partial-pay-box{background:var(--card);border:1px solid var(--orange2);border-radius:10px;padding:12px;margin-bottom:10px}
+.partial-pay-box .pph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.partial-pay-box .pph span{font-size:13px;font-weight:700;color:var(--orange3)}
+.partial-payments{margin-bottom:8px}
+.pp-item{display:flex;align-items:center;background:var(--bg);border-radius:7px;padding:6px 10px;margin-bottom:4px}
+.pp-item .ppamt{flex:1;font-size:13px;font-weight:700;color:var(--green3)}
+.pp-item .ppnote{font-size:11px;color:var(--muted);margin:0 8px}
+.pp-item .pptime{font-size:10px;color:var(--muted)}
+.pp-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 4px}
+.pp-del:hover{color:var(--red3)}
+.pp-remaining{display:flex;justify-content:space-between;padding:6px 0;border-top:1px dashed var(--border2)}
+.pp-remaining .prl{font-size:12px;color:var(--muted)}
+.pp-remaining .prv{font-size:14px;font-weight:700}
+.add-payment-row{display:flex;gap:6px;margin-top:6px}
+.pp-inp{flex:1;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:8px 10px;border-radius:8px;font-size:14px;font-family:'Inter',sans-serif}
+.pp-inp:focus{outline:none;border-color:var(--orange2)}
+.pp-add-btn{background:var(--orange2);color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;font-family:'Inter',sans-serif;white-space:nowrap}
+/* REGISTER */
+.register-btn{width:100%;background:linear-gradient(135deg,var(--green2),var(--green3));color:#fff;border:none;padding:15px;border-radius:12px;cursor:pointer;font-size:16px;font-weight:700;margin-bottom:8px;font-family:'Inter',sans-serif;box-shadow:0 4px 16px rgba(46,140,84,.3)}
+.bottom-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.clear-btn{background:rgba(192,48,48,.2);color:var(--red3);border:1px solid var(--red2);padding:11px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;font-family:'Inter',sans-serif}
+.report-btn{background:rgba(200,150,60,.15);color:var(--gold2);border:1px solid var(--gold);padding:11px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;font-family:'Inter',sans-serif}
+/* ── MODALS ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.modal-overlay.hidden{display:none}
+.modal{background:var(--card2);border-radius:16px;width:100%;max-width:440px;max-height:88vh;overflow-y:auto;border:1px solid var(--border2)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card2);z-index:2}
+.modal-head h2{font-size:17px;color:var(--gold2);font-weight:700}
+.modal-close{background:var(--border2);border:none;color:var(--text);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.modal-tabs{display:flex;gap:5px;padding:10px 14px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+.modal-tab{flex:1;min-width:55px;padding:8px 4px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:10px;font-weight:700;text-align:center;transition:all .15s;font-family:'Inter',sans-serif}
+.modal-tab.active{background:var(--selected);border-color:var(--gold);color:var(--gold2)}
+.modal-body{padding:0 14px 16px}
+/* ── REPORT CARDS ── */
+.total-bar{background:var(--selected);border-radius:10px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.tbl{color:var(--muted);font-size:13px} .tbv{color:var(--gold2);font-weight:700;font-size:15px}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.stat-card{background:var(--card);border-radius:10px;padding:12px;text-align:center;border:1px solid var(--border)}
+.sv{font-size:16px;font-weight:700} .sl{font-size:10px;color:var(--muted);margin-top:3px}
+.profit-card{border-radius:12px;padding:16px;margin-bottom:10px;text-align:center}
+.profit-card .pv{font-size:26px;font-weight:900;margin-bottom:4px} .profit-card .pl{font-size:12px;color:var(--muted)}
+.report-order{background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px;border:1px solid var(--border2)}
+.report-order.locked{border-color:#444}
+.ro-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.ro-status{display:inline-block;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700}
+.ro-customer{font-size:16px;font-weight:700} .ro-num{color:var(--muted);font-size:12px}
+.lock-badge{display:inline-flex;align-items:center;gap:3px;background:#333;border-radius:5px;padding:2px 7px;font-size:10px;color:#aaa;margin-top:3px}
+/* INLINE ITEM ROWS */
+.ri-row{display:flex;align-items:center;background:var(--bg);border-radius:8px;padding:8px 10px;margin-bottom:4px;gap:6px}
+.ri-qctrl{display:flex;align-items:center;gap:4px}
+.ri-qbtn{border:none;width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;transition:all .15s}
+.ri-qbtn.minus{background:rgba(180,40,40,.25);color:var(--red3)}
+.ri-qbtn.minus:hover{background:var(--red2);color:#fff}
+.ri-qbtn.plus{background:rgba(40,160,80,.2);color:var(--green3)}
+.ri-qbtn.plus:hover{background:var(--green2);color:#fff}
+.ri-qbtn:disabled{opacity:.25;cursor:not-allowed}
+.ri-del{background:rgba(180,40,40,.25);color:var(--red3);border:none;width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ri-del:hover{background:var(--red2);color:#fff}
+.ri-del:disabled{opacity:.25;cursor:not-allowed}
+/* ADD MORE */
+.amp-toggle-btn{flex:1;background:rgba(40,160,80,.12);color:var(--green3);border:1px dashed var(--green2);padding:9px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Inter',sans-serif;text-align:center}
+.amp-panel{display:none;margin-top:8px;background:var(--bg);border-radius:10px;padding:10px;border:1px solid var(--border2)}
+.amp-panel.open{display:block}
+.amp-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:150px;overflow-y:auto;margin-bottom:8px}
+.amp-mi{background:var(--card);border-radius:8px;padding:8px 6px;cursor:pointer;text-align:center;border:1.5px solid transparent;transition:all .15s}
+.amp-mi:hover{border-color:var(--gold)}
+.amp-mi .an{font-size:12px;font-weight:700} .amp-mi .ap{font-size:12px;color:var(--gold2);font-weight:700}
+.amp-cart-item{display:flex;align-items:center;background:var(--card);border-radius:6px;padding:6px 8px;margin-bottom:4px;gap:5px}
+.amp-cart-item .acn{flex:1;font-size:12px;font-weight:700} .amp-cart-item .acp{font-size:11px;color:var(--muted);margin-right:4px}
+.amp-qbtn{background:var(--border2);color:var(--text);border:none;width:22px;height:22px;border-radius:5px;cursor:pointer;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.amp-qbtn:hover{background:var(--gold);color:#1a1a1a}
+.amp-footer{display:flex;gap:6px;align-items:center;margin-top:6px}
+.amp-total-lbl{flex:1;background:var(--selected);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700;color:var(--gold2)}
+.amp-confirm{background:var(--green2);color:#fff;border:none;padding:9px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;font-family:'Inter',sans-serif}
+/* PARTIAL PAYMENT in report */
+.pp-history{background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:6px;border:1px solid var(--orange2)}
+.pp-history-title{font-size:11px;color:var(--orange3);font-weight:700;margin-bottom:6px}
+.pp-h-item{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:3px 0;border-bottom:1px solid var(--border)}
+.pp-h-item:last-child{border:none}
+.pp-h-amt{font-weight:700;color:var(--green3)}
+.add-partial-btn{background:rgba(208,96,32,.2);color:var(--orange3);border:1px solid var(--orange2);padding:7px 12px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Inter',sans-serif;margin-top:6px;width:100%}
+/* ACTION BTNS */
+.ro-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ro-del{background:rgba(180,40,40,.3);color:var(--red3);border:1px solid var(--red2);padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;font-family:'Inter',sans-serif}
+.ro-inv{flex:1;background:var(--selected);color:var(--gold2);border:1px solid var(--gold);padding:9px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Inter',sans-serif;text-align:center}
+.ro-lock{padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700;font-family:'Inter',sans-serif;border:none}
+.ro-lock.lock{background:#333;color:#aaa} .ro-lock.unlock{background:rgba(200,150,60,.2);color:var(--gold2);border:1px solid var(--gold)}
+.ro-paid-btn{flex:1;background:var(--green2);color:#fff;border:none;padding:9px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Inter',sans-serif}
+/* ITEMS TAB */
+.rest-item{background:var(--card);border-radius:10px;padding:11px 14px;margin-bottom:6px;display:flex;align-items:center;border:1px solid var(--border)}
+.ri-rank{background:var(--border2);border-radius:7px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;margin-right:10px;flex-shrink:0}
+/* EXPENSES */
+.exp-summary-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.exp-stat{background:var(--card);border-radius:10px;padding:11px;text-align:center;border:1px solid var(--border)}
+.ev{font-size:14px;font-weight:700} .el{font-size:10px;color:var(--muted);margin-top:3px}
+.exp-list-item{background:var(--card);border-radius:10px;padding:11px 14px;margin-bottom:6px;display:flex;align-items:center;gap:10px;border:1px solid var(--border)}
+.eli-info{flex:1} .eli-name{font-size:14px;font-weight:700} .eli-meta{font-size:10px;color:var(--muted);margin-top:2px}
+.eli-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;padding:4px}
+.eli-del:hover{color:var(--red3)}
+/* CREDITS TAB */
+.credit-card-item{background:var(--card);border-radius:10px;padding:12px;margin-bottom:8px;border-left:3px solid var(--orange2);border:1px solid var(--border)}
+.cci-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.cci-name{font-size:15px;font-weight:700} .cci-amt{font-size:16px;font-weight:700;color:var(--orange3)}
+.cci-paid{font-size:13px;color:var(--green3);font-weight:700}
+.cci-meta{font-size:11px;color:var(--muted)}
+.cci-settle{background:var(--green2);color:#fff;border:none;padding:7px 14px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Inter',sans-serif;margin-top:8px}
+/* INVOICE */
+.invoice-card{background:#fff;color:#1a1a1a;border-radius:12px;padding:20px;border:1px solid #e0d8c8}
+.inv-header{text-align:center;margin-bottom:14px}
+.inv-header h2{font-size:18px;font-weight:900;color:#1a1a1a} .inv-header p{font-size:11px;color:#888}
+.inv-divider{border:none;border-top:1px dashed #ccc;margin:12px 0}
+.inv-meta{display:flex;justify-content:space-between;font-size:12px;color:#555;margin-bottom:4px}
+.inv-badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;color:#fff;margin-top:4px}
+.inv-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px}
+.inv-table th{border-bottom:1px solid #ddd;padding:6px 4px;color:#888;font-weight:600}
+.inv-table td{padding:6px 4px;vertical-align:top}
+.inv-tr{text-align:right} .inv-tc{text-align:center}
+.inv-total-row{display:flex;justify-content:space-between;align-items:center;background:#f9f5ef;border-radius:8px;padding:10px 12px;margin-top:8px}
+.inv-footer{text-align:center;font-size:11px;color:#aaa;margin-top:14px;line-height:1.7}
+.inv-print-btn{width:100%;background:var(--gold);color:#1a1a1a;border:none;padding:13px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:700;margin-top:12px;font-family:'Inter',sans-serif}
+.inv-close-btn{width:100%;background:var(--card);color:var(--text);border:1px solid var(--border2);padding:11px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;margin-top:8px;font-family:'Inter',sans-serif}
+.no-data{text-align:center;color:var(--muted);padding:24px;font-size:13px}
+.reset-btn{width:100%;background:var(--card);color:var(--red3);border:1px solid var(--red2);padding:12px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;margin-top:10px;font-family:'Inter',sans-serif}
+@media print{body>*{display:none!important}#printOnlyArea{display:block!important;position:fixed;inset:0;background:#fff;z-index:99999;padding:20px}}
+</style>
+</head>
+<body>
+<div id="printOnlyArea" style="display:none"></div>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="title">BBQ Biriani Corner 🔥</div>
+    <div class="date" id="todayDate"></div>
+  </div>
+  <div class="topbar-right">
+    <div class="tb-stat"><div class="tv" id="tb-revenue">0</div><div class="tl">Cash KES</div></div>
+    <div class="tb-stat"><div class="tv" id="tb-orders">0</div><div class="tl">Orders</div></div>
+  </div>
+</div>
+
+<div class="cats">
+  <button class="cat-btn active" onclick="filterCat(this,'all')">🍽️ All</button>
+  <button class="cat-btn" onclick="filterCat(this,'snacks')">🥙 Snacks</button>
+  <button class="cat-btn" onclick="filterCat(this,'rice')">🍚 Rice</button>
+  <button class="cat-btn" onclick="filterCat(this,'drinks')">🥤 Drinks</button>
+  <button class="cat-btn" onclick="filterCat(this,'extras')">➕ Extras</button>
+</div>
+
+<div class="add-item-section">
+  <button class="add-toggle" onclick="toggleAddForm()"><span>➕ Add New Menu Item</span><span id="addArrow">▼</span></button>
+  <div class="add-form" id="addForm">
+    <input type="text" id="newName" class="inp" placeholder="Item name">
+    <input type="number" id="newPrice" class="inp" placeholder="Price (KES)">
+    <select id="newCat" class="inp">
+      <option value="snacks">🥙 Snacks</option>
+      <option value="rice">🍚 Rice & Biriani</option>
+      <option value="drinks">🥤 Drinks</option>
+      <option value="extras">➕ Extras</option>
+    </select>
+    <button class="inp" style="background:var(--green2);color:#fff;border:none;cursor:pointer;font-weight:700;font-family:'Inter',sans-serif;margin:0" onclick="addMenuItem()">✓ Save Item</button>
+  </div>
+</div>
+<div id="menuContainer"></div>
+<div style="height:1px;background:var(--border);margin:8px 14px"></div>
+
+<div class="order-section">
+  <div class="order-header">
+    <div class="order-title">Current Order <div class="order-badge" id="orderBadge">0</div></div>
+    <div class="order-id" id="orderIdDisplay">#1000</div>
+  </div>
+  <div class="order-meta">
+    <input class="inp" style="flex:1;margin:0" type="text" id="customerName" placeholder="👤 Customer name (required)">
+  </div>
+  <div style="margin-bottom:8px"></div>
+  <div class="order-items" id="orderItems"><div class="order-empty">🍽️ Tap any menu item to add it here</div></div>
+  <div class="order-totals">
+    <div class="total-row"><span>Subtotal</span><span id="subtotalDisplay">KES 0</span></div>
+    <div class="total-row" id="discountRow" style="display:none"><span>🏷️ Discount</span><span id="discountDisplay" style="color:var(--red3)">− KES 0</span></div>
+    <div class="total-main"><span>💰 TOTAL</span><span id="totalAmount">KES 0</span></div>
+  </div>
+
+  <div class="section-label">💳 Payment Type</div>
+  <div class="pay-type-grid">
+    <button class="pt-btn pt-paid active-pt" id="pt-paid" onclick="setPayType('paid')">✓ Paid<br><span style="font-size:10px;opacity:.7">Cash / M-Pesa</span></button>
+    <button class="pt-btn pt-unpaid" id="pt-unpaid" onclick="setPayType('unpaid')">✕ Unpaid<br><span style="font-size:10px;opacity:.7">Pending</span></button>
+    <button class="pt-btn pt-petty" id="pt-petty" onclick="setPayType('petty')">🍽️ Petty<br><span style="font-size:10px;opacity:.7">Staff Food</span></button>
+    <button class="pt-btn pt-free" id="pt-free" onclick="setPayType('free')">🎁 Free<br><span style="font-size:10px;opacity:.7">Charity</span></button>
+    <button class="pt-btn pt-discount" id="pt-discount" onclick="setPayType('discount')">🏷️ Discount<br><span style="font-size:10px;opacity:.7">Reduced</span></button>
+    <button class="pt-btn pt-credit" id="pt-credit" onclick="setPayType('credit')">📋 Credit<br><span style="font-size:10px;opacity:.7">Pay Later</span></button>
+  </div>
+
+  <div class="discount-row" id="discountInputRow" style="display:none">
+    <span class="discount-lbl">🏷️ Discount KES:</span>
+    <input class="discount-inp" type="number" id="discountVal" placeholder="0" oninput="updateDiscount()">
+  </div>
+
+  <!-- PARTIAL PAYMENT BOX (shown for credit/unpaid) -->
+  <div class="partial-pay-box" id="partialPayBox" style="display:none">
+    <div class="pph">
+      <span>💵 Partial Payments</span>
+      <span id="ppPaidSoFar" style="color:var(--green3);font-size:13px;font-weight:700">Paid: KES 0</span>
+    </div>
+    <div class="partial-payments" id="partialPayList"></div>
+    <div class="pp-remaining">
+      <span class="prl">Remaining:</span>
+      <span class="prv" id="ppRemaining" style="color:var(--orange3)">KES 0</span>
+    </div>
+    <div class="add-payment-row">
+      <input class="pp-inp" type="number" id="ppAmountInput" placeholder="Amount paid now (KES)">
+      <input class="pp-inp" type="text" id="ppNoteInput" placeholder="Note" style="max-width:90px">
+      <button class="pp-add-btn" onclick="addPartialPayment()">+ Add</button>
+    </div>
+  </div>
+
+  <button class="register-btn" onclick="registerOrder()">✓ Register Order</button>
+  <div class="bottom-btns">
+    <button class="clear-btn" onclick="clearOrder()">✕ Clear</button>
+    <button class="report-btn" onclick="openReport()">📊 Report</button>
+  </div>
+</div>
+
+<!-- REPORT MODAL -->
+<div class="modal-overlay hidden" id="reportModal">
+  <div class="modal">
+    <div class="modal-head">
+      <button class="modal-close" onclick="closeReport()">✕</button>
+      <h2>📊 Daily Report</h2>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab" onclick="switchTab('unpaid')" id="tab-unpaid">⚠️ Pending</button>
+      <button class="modal-tab active" onclick="switchTab('orders')" id="tab-orders">📋 Orders</button>
+      <button class="modal-tab" onclick="switchTab('restaurant')" id="tab-restaurant">🍽️ Items</button>
+      <button class="modal-tab" onclick="switchTab('summary')" id="tab-summary">📈 Summary</button>
+      <button class="modal-tab" onclick="switchTab('expenses')" id="tab-expenses">💸 Expenses</button>
+      <button class="modal-tab" onclick="switchTab('credits')" id="tab-credits">📋 Credits</button>
+    </div>
+    <div class="modal-body" id="reportBody"></div>
+  </div>
+</div>
+
+<!-- INVOICE MODAL -->
+<div class="modal-overlay hidden" id="invoiceModal">
+  <div class="modal">
+    <div class="modal-head">
+      <button class="modal-close" onclick="closeInvoice()">✕</button>
+      <h2>🧾 Invoice</h2>
+    </div>
+    <div style="padding:16px" id="invoiceContent"></div>
+  </div>
+</div>
+
+<!-- PARTIAL PAYMENT MODAL (for adding payments to existing orders) -->
+<div class="modal-overlay hidden" id="ppModal">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-head">
+      <button class="modal-close" onclick="closePpModal()">✕</button>
+      <h2 id="ppModalTitle">💵 Add Payment</h2>
+    </div>
+    <div style="padding:14px" id="ppModalBody"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════ DATA ══════════════
+let menu=JSON.parse(localStorage.getItem('bbq_menu')||'null')||[
+  {id:1,name:'Biriani Half',price:350,cat:'rice'},
+  {id:2,name:'Biriani Full',price:500,cat:'rice'},
+  {id:3,name:'Pilau Full',price:400,cat:'rice'},
+  {id:4,name:'White Rice (Meat Fry)',price:350,cat:'rice'},
+  {id:5,name:'Chicken Biriani',price:450,cat:'rice'},
+  {id:6,name:'Pilau Half',price:250,cat:'rice'},
+  {id:7,name:'Kima Chapati',price:150,cat:'snacks'},
+  {id:8,name:'Mishkaki (Plate)',price:200,cat:'snacks'},
+  {id:9,name:'Chips Mayai (Zege)',price:250,cat:'snacks'},
+  {id:10,name:'Chicken Tikka Leg',price:200,cat:'snacks'},
+  {id:11,name:'Naan',price:50,cat:'snacks'},
+  {id:12,name:'Passion Small',price:100,cat:'drinks'},
+  {id:13,name:'Vimto / Ukwaju Big',price:100,cat:'drinks'},
+  {id:14,name:'Miwa',price:50,cat:'drinks'},
+  {id:15,name:'Passion Big',price:150,cat:'drinks'},
+  {id:16,name:'Water 1.5L',price:80,cat:'drinks'},
+  {id:17,name:'Water 0.5L',price:40,cat:'drinks'},
+];
+let orders=JSON.parse(localStorage.getItem('bbq_orders')||'[]');
+let expenses=JSON.parse(localStorage.getItem('bbq_expenses')||'[]');
+let currentOrder=[],payType='paid',currentCat='all',currentTab='orders';
+let nextOrderId=parseInt(localStorage.getItem('bbq_nextOid')||'1000');
+let nextItemId=parseInt(localStorage.getItem('bbq_nextIid')||'100');
+let nextExpId=parseInt(localStorage.getItem('bbq_nextExpId')||'1');
+let addFormOpen=false,ampCarts={},expSubTab='expenses';
+let discountAmount=0;
+// new-order partial payments (before registering)
+let newOrderPartials=[];
+
+function save(){
+  localStorage.setItem('bbq_menu',JSON.stringify(menu));
+  localStorage.setItem('bbq_orders',JSON.stringify(orders));
+  localStorage.setItem('bbq_expenses',JSON.stringify(expenses));
+  localStorage.setItem('bbq_nextOid',String(nextOrderId));
+  localStorage.setItem('bbq_nextIid',String(nextItemId));
+  localStorage.setItem('bbq_nextExpId',String(nextExpId));
+}
+function updateTopBar(){
+  const cash=orders.filter(o=>o.status==='paid').reduce((s,o)=>s+o.total,0)
+    +orders.reduce((s,o)=>s+(o.partialPayments||[]).reduce((p,pp)=>p+pp.amount,0),0)
+    -orders.filter(o=>o.status==='paid').reduce((s,o)=>s+(o.partialPayments||[]).reduce((p,pp)=>p+pp.amount,0),0);
+  // actually sum: paid orders total + partial amounts on non-paid orders
+  const allCash=orders.filter(o=>o.status==='paid').reduce((s,o)=>s+o.total,0)
+    +orders.filter(o=>o.status!=='paid').reduce((s,o)=>s+(o.partialPayments||[]).reduce((p,pp)=>p+pp.amount,0),0);
+  document.getElementById('tb-revenue').textContent=allCash.toLocaleString();
+  document.getElementById('tb-orders').textContent=orders.length;
+}
+
+// DATE
+(function(){
+  const d=new Date(),dy=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+  m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('todayDate').textContent=`${dy[d.getDay()]} ${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear()}`;
+})();
+
+// ══ MENU ══
+const catNames={rice:'🍚 Rice & Biriani',snacks:'🥙 Snacks',drinks:'🥤 Drinks',extras:'➕ Extras'};
+const catColors={rice:'#2e7d52',snacks:'#7a5c2a',drinks:'#2a5c7a',extras:'#5c5c5c'};
+const payTypeColors={paid:'#2e7d52',unpaid:'#8b2020',petty:'#7a5c10',free:'#0a5a5a',discount:'#3a1a5a',credit:'#6a2808'};
+const payTypeLabels={paid:'✓ PAID',unpaid:'✗ UNPAID',petty:'🍽️ PETTY',free:'🎁 FREE',discount:'🏷️ DISCOUNT',credit:'📋 CREDIT'};
+const statusClass={paid:'',unpaid:'rgba(192,48,48,.15)',petty:'rgba(200,150,60,.1)',free:'rgba(26,138,122,.1)',discount:'rgba(122,64,208,.1)',credit:'rgba(208,96,32,.15)'};
+
+function filterCat(btn,cat){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');currentCat=cat;renderMenu();
+}
+function renderMenu(){
+  const cats=currentCat==='all'?['snacks','rice','drinks','extras']:[currentCat];
+  let html='';
+  cats.forEach(cat=>{
+    const items=menu.filter(m=>m.cat===cat);if(!items.length)return;
+    html+=`<div class="cat-label"><span style="background:${catColors[cat]}">${catNames[cat]}</span></div><div class="menu-grid">`;
+    items.forEach(i=>html+=`
+      <div class="menu-item" onclick="addToOrder(${i.id})">
+        <button class="del-menu" onclick="event.stopPropagation();deleteMenuItem(${i.id})">✕</button>
+        <div class="mn">${i.name}</div>
+        <div class="mp">${i.price.toLocaleString()} <span>KES</span></div>
+      </div>`);
+    html+=`</div>`;
+  });
+  document.getElementById('menuContainer').innerHTML=html;
+}
+function deleteMenuItem(id){
+  if(!confirm('Remove this item from menu?'))return;
+  menu=menu.filter(m=>m.id!==id);save();renderMenu();
+}
+function toggleAddForm(){
+  addFormOpen=!addFormOpen;
+  document.getElementById('addForm').classList.toggle('open',addFormOpen);
+  document.getElementById('addArrow').textContent=addFormOpen?'▲':'▼';
+}
+function addMenuItem(){
+  const name=document.getElementById('newName').value.trim(),price=parseInt(document.getElementById('newPrice').value),cat=document.getElementById('newCat').value;
+  if(!name||!price){alert('Please enter name and price');return;}
+  menu.push({id:++nextItemId,name,price,cat});save();renderMenu();
+  document.getElementById('newName').value='';document.getElementById('newPrice').value='';toggleAddForm();
+}
+
+// ══ PAY TYPE ══
+function setPayType(type){
+  payType=type;
+  document.querySelectorAll('.pt-btn').forEach(b=>b.classList.remove('active-pt'));
+  document.getElementById('pt-'+type).classList.add('active-pt');
+  document.getElementById('discountInputRow').style.display=type==='discount'?'flex':'none';
+  const showPartial=type==='credit'||type==='unpaid';
+  document.getElementById('partialPayBox').style.display=showPartial?'block':'none';
+  if(!showPartial){newOrderPartials=[];}
+  if(type!=='discount'){discountAmount=0;const dv=document.getElementById('discountVal');if(dv)dv.value='';}
+  renderOrder();
+  if(showPartial)renderNewOrderPartials();
+}
+function updateDiscount(){
+  discountAmount=parseInt(document.getElementById('discountVal').value)||0;
+  renderOrder();
+}
+
+// ══ NEW ORDER PARTIAL PAYMENTS ══
+function addPartialPayment(){
+  const amt=parseInt(document.getElementById('ppAmountInput').value)||0;
+  const note=document.getElementById('ppNoteInput').value.trim();
+  if(!amt){alert('Enter amount');return;}
+  newOrderPartials.push({amount:amt,note,time:new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})});
+  document.getElementById('ppAmountInput').value='';
+  document.getElementById('ppNoteInput').value='';
+  renderNewOrderPartials();renderOrder();
+}
+function removeNewPartial(idx){
+  newOrderPartials.splice(idx,1);
+  renderNewOrderPartials();renderOrder();
+}
+function renderNewOrderPartials(){
+  const subtotal=currentOrder.reduce((s,o)=>s+o.price*o.qty,0);
+  const disc=payType==='discount'?Math.min(discountAmount,subtotal):0;
+  const total=subtotal-disc;
+  const paidSoFar=newOrderPartials.reduce((s,p)=>s+p.amount,0);
+  const remaining=Math.max(0,total-paidSoFar);
+  document.getElementById('ppPaidSoFar').textContent=`Paid: KES ${paidSoFar.toLocaleString()}`;
+  document.getElementById('ppRemaining').textContent=`KES ${remaining.toLocaleString()}`;
+  document.getElementById('ppRemaining').style.color=remaining===0?'var(--green3)':'var(--orange3)';
+  const list=document.getElementById('partialPayList');
+  list.innerHTML=newOrderPartials.map((p,i)=>`
+    <div class="pp-item">
+      <span class="ppamt">+ KES ${p.amount.toLocaleString()}</span>
+      <span class="ppnote">${p.note||''}</span>
+      <span class="pptime">${p.time}</span>
+      <button class="pp-del" onclick="removeNewPartial(${i})">✕</button>
+    </div>`).join('');
+}
+
+// ══ ORDER ══
+function addToOrder(id){
+  const item=menu.find(m=>m.id===id);if(!item)return;
+  const ex=currentOrder.find(o=>o.id===id);
+  if(ex)ex.qty++;else currentOrder.push({id:item.id,name:item.name,price:item.price,qty:1});
+  renderOrder();
+}
+function changeQty(id,delta){
+  const item=currentOrder.find(o=>o.id===id);if(!item)return;
+  item.qty+=delta;if(item.qty<=0)currentOrder=currentOrder.filter(o=>o.id!==id);
+  renderOrder();
+}
+function removeFromOrder(id){currentOrder=currentOrder.filter(o=>o.id!==id);renderOrder();}
+function renderOrder(){
+  const c=document.getElementById('orderItems');
+  if(!currentOrder.length){c.innerHTML='<div class="order-empty">🍽️ Tap any menu item to add it here</div>';}
+  else c.innerHTML=currentOrder.map(o=>`
+    <div class="order-item">
+      <button class="del-btn" onclick="removeFromOrder(${o.id})">✕</button>
+      <div class="qty-ctrl">
+        <button class="qb minus" onclick="changeQty(${o.id},-1)">−</button>
+        <span class="qty-num">${o.qty}</span>
+        <button class="qb plus" onclick="changeQty(${o.id},1)">+</button>
+      </div>
+      <div class="item-info">
+        <div class="iname">${o.name}</div>
+        <div class="iprice">${o.price.toLocaleString()} × ${o.qty} = <strong style="color:var(--gold2)">${(o.price*o.qty).toLocaleString()} KES</strong></div>
+      </div>
+    </div>`).join('');
+  const tq=currentOrder.reduce((s,o)=>s+o.qty,0);
+  const subtotal=currentOrder.reduce((s,o)=>s+o.price*o.qty,0);
+  const disc=payType==='discount'?Math.min(discountAmount,subtotal):0;
+  const total=subtotal-disc;
+  document.getElementById('orderBadge').textContent=tq;
+  document.getElementById('subtotalDisplay').textContent='KES '+subtotal.toLocaleString();
+  document.getElementById('totalAmount').textContent='KES '+total.toLocaleString();
+  const dr=document.getElementById('discountRow');
+  dr.style.display=disc>0?'flex':'none';
+  document.getElementById('discountDisplay').textContent='− KES '+disc.toLocaleString();
+  if(payType==='credit'||payType==='unpaid')renderNewOrderPartials();
+}
+function clearOrder(){
+  if(!currentOrder.length)return;
+  if(!confirm('Clear order?'))return;
+  currentOrder=[];discountAmount=0;newOrderPartials=[];
+  document.getElementById('customerName').value='';
+  const dv=document.getElementById('discountVal');if(dv)dv.value='';
+  setPayType('paid');renderOrder();
+}
+function registerOrder(){
+  if(!currentOrder.length){alert('Order is empty');return;}
+  const customer=document.getElementById('customerName').value.trim();
+  if(!customer){alert('Please enter customer name');return;}
+  const subtotal=currentOrder.reduce((s,o)=>s+o.price*o.qty,0);
+  const disc=payType==='discount'?Math.min(discountAmount,subtotal):0;
+  const total=subtotal-disc;
+  const order={
+    id:nextOrderId++,customer,items:[...currentOrder],subtotal,discount:disc,total,
+    status:payType,locked:false,
+    partialPayments:[...newOrderPartials],
+    time:new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),
+    date:new Date().toLocaleDateString('en-US')
+  };
+  orders.push(order);save();updateTopBar();
+  showInvoice(order);
+  currentOrder=[];discountAmount=0;newOrderPartials=[];
+  document.getElementById('customerName').value='';
+  const dv=document.getElementById('discountVal');if(dv)dv.value='';
+  document.getElementById('orderIdDisplay').textContent='#'+nextOrderId;
+  setPayType('paid');renderOrder();
+}
+
+// ══ LOCK ══
+function toggleLock(oid){
+  const o=orders.find(x=>x.id===oid);if(!o)return;
+  if(o.locked){if(!confirm('Unlock this order for editing?'))return;o.locked=false;}
+  else{o.locked=true;}
+  save();renderReport(currentTab);
+}
+
+// ══ INLINE +/- on saved orders ══
+function roQty(oid,iid,delta){
+  const order=orders.find(o=>o.id===oid);if(!order||order.locked)return;
+  const item=order.items.find(i=>i.id===iid);if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0){if(!confirm(`Remove "${item.name}"?`))return;order.items=order.items.filter(i=>i.id!==iid);}
+  order.subtotal=order.items.reduce((s,i)=>s+i.price*i.qty,0);
+  order.total=order.subtotal-(order.discount||0);
+  save();updateTopBar();renderReport(currentTab);
+}
+function roDelItem(oid,iid){
+  const order=orders.find(o=>o.id===oid);if(!order||order.locked)return;
+  if(!confirm('Remove this item from the order?'))return;
+  order.items=order.items.filter(i=>i.id!==iid);
+  order.subtotal=order.items.reduce((s,i)=>s+i.price*i.qty,0);
+  order.total=order.subtotal-(order.discount||0);
+  save();updateTopBar();renderReport(currentTab);
+}
+
+// ══ ADD MORE ══
+function toggleAmp(oid){
+  const p=document.getElementById('amp-'+oid);if(!p)return;
+  const isOpen=p.classList.contains('open');
+  document.querySelectorAll('.amp-panel.open').forEach(x=>x.classList.remove('open'));
+  if(!isOpen){if(!ampCarts[oid])ampCarts[oid]=[];p.classList.add('open');renderAmpMenu(oid,'');renderAmpCart(oid);}
+}
+function renderAmpMenu(oid,q){
+  const el=document.getElementById('amp-menu-'+oid);if(!el)return;
+  el.innerHTML=menu.filter(m=>m.name.toLowerCase().includes(q.toLowerCase()))
+    .map(m=>`<div class="amp-mi" onclick="ampAdd(${oid},${m.id})"><div class="an">${m.name}</div><div class="ap">${m.price} KES</div></div>`).join('');
+}
+function ampAdd(oid,mid){
+  if(!ampCarts[oid])ampCarts[oid]=[];
+  const item=menu.find(m=>m.id===mid);if(!item)return;
+  const ex=ampCarts[oid].find(c=>c.id===mid);
+  if(ex)ex.qty++;else ampCarts[oid].push({id:item.id,name:item.name,price:item.price,qty:1});
+  renderAmpCart(oid);
+}
+function ampQty(oid,mid,delta){
+  if(!ampCarts[oid])return;
+  const item=ampCarts[oid].find(c=>c.id===mid);if(!item)return;
+  item.qty+=delta;if(item.qty<=0)ampCarts[oid]=ampCarts[oid].filter(c=>c.id!==mid);
+  renderAmpCart(oid);
+}
+function renderAmpCart(oid){
+  const el=document.getElementById('amp-cart-'+oid),tv=document.getElementById('amp-tv-'+oid);if(!el||!tv)return;
+  const cart=ampCarts[oid]||[];
+  tv.textContent='+ KES '+(cart.reduce((s,c)=>s+c.price*c.qty,0)).toLocaleString();
+  el.innerHTML=cart.map(c=>`
+    <div class="amp-cart-item">
+      <span class="acn">${c.name}</span><span class="acp">${c.price}×${c.qty}=${(c.price*c.qty).toLocaleString()}</span>
+      <div style="display:flex;align-items:center;gap:4px">
+        <button class="amp-qbtn" onclick="ampQty(${oid},${c.id},-1)">−</button>
+        <span style="min-width:16px;text-align:center;font-size:12px;font-weight:700">${c.qty}</span>
+        <button class="amp-qbtn" onclick="ampQty(${oid},${c.id},1)">+</button>
+      </div>
+    </div>`).join('');
+}
+function ampConfirm(oid){
+  const cart=ampCarts[oid]||[];if(!cart.length){alert('No items selected');return;}
+  const order=orders.find(o=>o.id===oid);if(!order)return;
+  cart.forEach(c=>{const ex=order.items.find(i=>i.id===c.id);if(ex)ex.qty+=c.qty;else order.items.push({...c});});
+  order.subtotal=order.items.reduce((s,i)=>s+i.price*i.qty,0);
+  order.total=order.subtotal-(order.discount||0);
+  ampCarts[oid]=[];save();updateTopBar();renderReport(currentTab);
+}
+
+// ══ PARTIAL PAYMENTS ON EXISTING ORDERS ══
+let ppTargetId=null;
+function openPpModal(oid){
+  ppTargetId=oid;
+  const o=orders.find(x=>x.id===oid);if(!o)return;
+  document.getElementById('ppModalTitle').textContent=`💵 ${o.customer} — #${o.id}`;
+  renderPpModal(o);
+  document.getElementById('ppModal').classList.remove('hidden');
+}
+function closePpModal(){document.getElementById('ppModal').classList.add('hidden');ppTargetId=null;}
+function renderPpModal(o){
+  const pps=o.partialPayments||[];
+  const paidSoFar=pps.reduce((s,p)=>s+p.amount,0);
+  const remaining=Math.max(0,o.total-paidSoFar);
+  document.getElementById('ppModalBody').innerHTML=`
+    <div style="background:var(--card);border-radius:10px;padding:12px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <span style="color:var(--muted);font-size:12px">Order Total</span>
+        <span style="font-weight:700;color:var(--gold2)">KES ${o.total.toLocaleString()}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <span style="color:var(--muted);font-size:12px">✓ Paid So Far</span>
+        <span style="font-weight:700;color:var(--green3)">KES ${paidSoFar.toLocaleString()}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px dashed var(--border)">
+        <span style="color:var(--orange3);font-size:13px;font-weight:700">💰 Remaining</span>
+        <span style="font-weight:700;font-size:16px;color:${remaining===0?'var(--green3)':'var(--orange3)'}">KES ${remaining.toLocaleString()}</span>
+      </div>
+    </div>
+    ${pps.length?`<div style="margin-bottom:10px">
+      <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:6px">PAYMENT HISTORY</div>
+      ${pps.map((p,i)=>`
+        <div style="display:flex;align-items:center;background:var(--card);border-radius:8px;padding:8px 10px;margin-bottom:4px">
+          <span style="flex:1;font-weight:700;color:var(--green3)">+ KES ${p.amount.toLocaleString()}</span>
+          <span style="font-size:11px;color:var(--muted);margin:0 8px">${p.note||''}</span>
+          <span style="font-size:10px;color:var(--muted)">${p.time}</span>
+          <button onclick="deletePpEntry(${o.id},${i})" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;margin-left:6px">✕</button>
+        </div>`).join('')}
+    </div>`:''}
+    ${remaining>0?`
+    <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:8px">ADD NEW PAYMENT</div>
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <input class="pp-inp" id="ppm-amount" type="number" placeholder="Amount (KES)" style="flex:1">
+      <input class="pp-inp" id="ppm-note" type="text" placeholder="Note" style="max-width:100px">
+    </div>
+    <button onclick="savePpEntry(${o.id})" style="width:100%;background:var(--orange2);color:#fff;border:none;padding:12px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:700;font-family:'Inter',sans-serif">
+      + Record Payment
+    </button>
+    <button onclick="settleFullOrder(${o.id})" style="width:100%;background:var(--green2);color:#fff;border:none;padding:12px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:700;font-family:'Inter',sans-serif;margin-top:6px">
+      ✓ Settle Full (KES ${remaining.toLocaleString()})
+    </button>`:`
+    <div style="text-align:center;background:rgba(46,140,84,.15);border:1px solid var(--green2);border-radius:10px;padding:14px;color:var(--green3);font-weight:700">
+      ✓ Fully Paid!
+      <button onclick="markPaid(${o.id})" style="display:block;width:100%;margin-top:8px;background:var(--green2);color:#fff;border:none;padding:10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;font-family:'Inter',sans-serif">
+        Mark as PAID
+      </button>
+    </div>`}`;
+}
+function savePpEntry(oid){
+  const amt=parseInt(document.getElementById('ppm-amount').value)||0;
+  const note=document.getElementById('ppm-note').value.trim();
+  if(!amt){alert('Enter amount');return;}
+  const o=orders.find(x=>x.id===oid);if(!o)return;
+  if(!o.partialPayments)o.partialPayments=[];
+  o.partialPayments.push({amount:amt,note,time:new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})});
+  const paidSoFar=o.partialPayments.reduce((s,p)=>s+p.amount,0);
+  if(paidSoFar>=o.total){o.status='paid';}
+  save();updateTopBar();renderPpModal(o);renderReport(currentTab);
+}
+function deletePpEntry(oid,idx){
+  const o=orders.find(x=>x.id===oid);if(!o)return;
+  if(!confirm('Remove this payment entry?'))return;
+  o.partialPayments.splice(idx,1);
+  save();updateTopBar();renderPpModal(o);renderReport(currentTab);
+}
+function settleFullOrder(oid){
+  const o=orders.find(x=>x.id===oid);if(!o)return;
+  const paidSoFar=(o.partialPayments||[]).reduce((s,p)=>s+p.amount,0);
+  const remaining=o.total-paidSoFar;
+  if(!o.partialPayments)o.partialPayments=[];
+  if(remaining>0)o.partialPayments.push({amount:remaining,note:'Full settlement',time:new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})});
+  o.status='paid';save();updateTopBar();renderPpModal(o);renderReport(currentTab);
+}
+
+// ══ REPORT ══
+function openReport(){document.getElementById('reportModal').classList.remove('hidden');renderReport(currentTab);}
+function closeReport(){document.getElementById('reportModal').classList.add('hidden');}
+function switchTab(tab){
+  currentTab=tab;
+  ['unpaid','orders','restaurant','summary','expenses','credits'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('active',t===tab));
+  renderReport(tab);
+}
+function renderReport(tab){
+  const b=document.getElementById('reportBody');
+  if(tab==='orders')b.innerHTML=renderOrdersTab('all');
+  else if(tab==='unpaid')b.innerHTML=renderOrdersTab('pending');
+  else if(tab==='restaurant')b.innerHTML=renderRestaurantTab();
+  else if(tab==='summary')b.innerHTML=renderSummaryTab();
+  else if(tab==='expenses')b.innerHTML=renderExpensesTab();
+  else if(tab==='credits')b.innerHTML=renderCreditsTab();
+}
+
+function renderOrdersTab(filter){
+  let list=filter==='pending'
+    ?orders.filter(o=>o.status==='unpaid'||o.status==='credit')
+    :[...orders].reverse();
+  if(!list.length)return`<div class="no-data">${filter==='pending'?'No pending orders 🎉':'No orders yet'}</div>`;
+  let html='';
+  if(filter==='all'){
+    const cash=orders.filter(o=>o.status==='paid').reduce((s,o)=>s+o.total,0);
+    const partials=orders.filter(o=>o.status!=='paid').reduce((s,o)=>s+(o.partialPayments||[]).reduce((p,pp)=>p+pp.amount,0),0);
+    const pending=orders.filter(o=>o.status==='unpaid'||o.status==='credit').reduce((s,o)=>s+o.total,0);
+    const partialsPaid=orders.filter(o=>o.status!=='paid').reduce((s,o)=>s+(o.partialPayments||[]).reduce((p,pp)=>p+pp.amount,0),0);
+    const realPending=orders.filter(o=>o.status!=='paid').reduce((s,o)=>s+Math.max(0,o.total-(o.partialPayments||[]).reduce((p,pp)=>p+pp.amount,0)),0);
+    html+=`<div style="margin-top:10px">
+      <div class="total-bar"><span class="tbl">💚 Cash Collected</span><span class="tbv">KES ${(cash+partials).toLocaleString()}</span></div>
+      ${realPending>0?`<div style="background:rgba(139,32,32,.2);border:1px solid var(--red2);border-radius:10px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between"><span style="color:var(--red3);font-weight:700">⏳ Still Owed</span><span style="color:var(--gold2);font-weight:700">KES ${realPending.toLocaleString()}</span></div>`:''}
+    </div>`;
+  }
+  list.forEach(o=>{
+    const locked=o.locked;
+    const bg=statusClass[o.status]||'';
+    const pps=o.partialPayments||[];
+    const paidSoFar=pps.reduce((s,p)=>s+p.amount,0);
+    const remaining=Math.max(0,o.total-paidSoFar);
+    const itemRows=o.items.map(i=>`
+      <div class="ri-row">
+        <button class="ri-del" onclick="roDelItem(${o.id},${i.id})" ${locked?'disabled':''}>✕</button>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:700">${i.name}</div>
+          <div style="font-size:12px;color:var(--muted)">${i.price.toLocaleString()} × ${i.qty} = <strong style="color:var(--gold2)">${(i.price*i.qty).toLocaleString()}</strong></div>
+        </div>
+        <div class="ri-qctrl">
+          <button class="ri-qbtn minus" onclick="roQty(${o.id},${i.id},-1)" ${locked?'disabled':''}>−</button>
+          <span style="min-width:22px;text-align:center;font-weight:700;font-size:14px">${i.qty}</span>
+          <button class="ri-qbtn plus" onclick="roQty(${o.id},${i.id},1)" ${locked?'disabled':''}>+</button>
+        </div>
+      </div>`).join('');
+    const discLine=o.discount>0?`<div style="font-size:12px;color:var(--red3);text-align:right;margin-top:2px">🏷️ Discount: − KES ${o.discount.toLocaleString()}</div>`:'';
+    const ppSection=pps.length>0?`
+      <div class="pp-history" style="margin-top:8px">
+        <div class="pp-history-title">💵 Payments Received</div>
+        ${pps.map(p=>`<div class="pp-h-item"><span>${p.note||'Payment'}</span><span style="font-size:10px;color:var(--muted)">${p.time}</span><span class="pp-h-amt">KES ${p.amount.toLocaleString()}</span></div>`).join('')}
+        <div style="display:flex;justify-content:space-between;padding-top:4px;margin-top:2px">
+          <span style="font-size:11px;color:var(--muted)">Remaining:</span>
+          <span style="font-size:13px;font-weight:700;color:${remaining===0?'var(--green3)':'var(--orange3)'}">${remaining===0?'✓ Settled':'KES '+remaining.toLocaleString()}</span>
+        </div>
+      </div>`:'';
+    html+=`<div class="report-order ${locked?'locked':''}" style="background:${bg||'var(--card)'}">
+      <div class="ro-top">
+        <div>
+          <span class="ro-status" style="background:${payTypeColors[o.status]||'#2e7d52'};color:#fff">${payTypeLabels[o.status]||o.status.toUpperCase()}</span>
+          ${locked?'<div class="lock-badge">🔒 Locked</div>':''}
+        </div>
+        <div style="text-align:right"><div class="ro-num">Order #${o.id}</div><div class="ro-customer">${o.customer}</div></div>
+      </div>
+      <div style="margin:8px 0">${itemRows}</div>
+      ${discLine}
+      ${ppSection}
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px dashed var(--border)">
+        <span style="font-size:12px;color:var(--muted)">${o.date} ${o.time}</span>
+        <span style="font-size:17px;font-weight:700;color:var(--gold2)">KES ${o.total.toLocaleString()}</span>
+      </div>
+      <div class="ro-btns">
+        <button class="ro-del" onclick="deleteOrder(${o.id})">🗑️</button>
+        <button class="ro-inv" onclick="showInvoiceById(${o.id})">🧾 Invoice</button>
+        <button class="ro-lock ${locked?'unlock':'lock'}" onclick="toggleLock(${o.id})">${locked?'🔓':'🔒'}</button>
+        ${!locked?`<button class="amp-toggle-btn" onclick="toggleAmp(${o.id})">➕</button>`:''}
+        <button onclick="openPpModal(${o.id})" style="flex:1;background:rgba(208,96,32,.2);color:var(--orange3);border:1px solid var(--orange2);padding:9px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Inter',sans-serif;text-align:center">💵 Pay</button>
+        ${(o.status==='unpaid'||o.status==='credit')&&!locked?`<button class="ro-paid-btn" onclick="markPaid(${o.id})">✓ Paid</button>`:''}
+      </div>
+      ${!locked?`<div class="amp-panel" id="amp-${o.id}">
+        <input class="inp" style="margin:0 0 8px;background:var(--card)" type="text" placeholder="🔍 Search..." oninput="renderAmpMenu(${o.id},this.value)">
+        <div class="amp-grid" id="amp-menu-${o.id}"></div>
+        <div id="amp-cart-${o.id}"></div>
+        <div class="amp-footer"><div class="amp-total-lbl" id="amp-tv-${o.id}">+ KES 0</div><button class="amp-confirm" onclick="ampConfirm(${o.id})">✓ Confirm</button></div>
+      </div>`:''}
+    </div>`;
+  });
+  return html;
+}
+
+function renderRestaurantTab(){
+  const stats={};
+  orders.forEach(o=>o.items.forEach(i=>{if(!stats[i.name])stats[i.name]={qty:0,total:0};stats[i.name].qty+=i.qty;stats[i.name].total+=i.price*i.qty;}));
+  const sorted=Object.entries(stats).sort((a,b)=>b[1].qty-a[1].qty);
+  if(!sorted.length)return`<div class="no-data">No data yet</div>`;
+  return`<div style="margin-top:10px">`+sorted.map(([name,s],i)=>`
+    <div class="rest-item">
+      <div class="ri-rank">#${i+1}</div>
+      <div style="flex:1"><div style="font-size:14px;font-weight:700">${name}</div><div style="font-size:12px;color:var(--muted)">KES ${s.total.toLocaleString()}</div></div>
+      <div style="text-align:right"><div style="color:var(--gold2);font-weight:700;font-size:15px">${s.qty}</div><div style="font-size:11px;color:var(--muted)">pcs</div></div>
+    </div>`).join('')+`</div>`;
+}
+
+function renderSummaryTab(){
+  const cash=orders.filter(o=>o.status==='paid').reduce((s,o)=>s+o.total,0);
+  const partials=orders.filter(o=>o.status!=='paid').reduce((s,o)=>s+(o.partialPayments||[]).reduce((p,pp)=>p+pp.amount,0),0);
+  const unpaid=orders.filter(o=>o.status==='unpaid').reduce((s,o)=>s+Math.max(0,o.total-(o.partialPayments||[]).reduce((p,pp)=>p+pp.amount,0)),0);
+  const credit=orders.filter(o=>o.status==='credit').reduce((s,o)=>s+Math.max(0,o.total-(o.partialPayments||[]).reduce((p,pp)=>p+pp.amount,0)),0);
+  const petty=orders.filter(o=>o.status==='petty').reduce((s,o)=>s+o.total,0);
+  const free=orders.filter(o=>o.status==='free').reduce((s,o)=>s+o.total,0);
+  const discTotal=orders.reduce((s,o)=>s+(o.discount||0),0);
+  const totalExp=expenses.filter(e=>e.type==='expense').reduce((s,e)=>s+e.amount,0);
+  const totalWages=expenses.filter(e=>e.type==='wage').reduce((s,e)=>s+e.amount,0);
+  const totalCash=cash+partials;
+  const profit=totalCash-(totalExp+totalWages);
+  return`
+  <div class="summary-grid" style="margin-top:10px">
+    <div class="stat-card"><div class="sv" style="color:var(--green3)">KES ${totalCash.toLocaleString()}</div><div class="sl">💚 Cash Collected</div></div>
+    <div class="stat-card"><div class="sv" style="color:var(--red3)">KES ${unpaid.toLocaleString()}</div><div class="sl">✗ Unpaid Remaining</div></div>
+    <div class="stat-card"><div class="sv" style="color:var(--orange3)">KES ${credit.toLocaleString()}</div><div class="sl">📋 Credit Remaining</div></div>
+    <div class="stat-card"><div class="sv" style="color:var(--gold2)">KES ${petty.toLocaleString()}</div><div class="sl">🍽️ Petty (Staff)</div></div>
+    <div class="stat-card"><div class="sv" style="color:var(--teal3)">KES ${free.toLocaleString()}</div><div class="sl">🎁 Free / Charity</div></div>
+    <div class="stat-card"><div class="sv" style="color:var(--purple3)">KES ${discTotal.toLocaleString()}</div><div class="sl">🏷️ Discounts Given</div></div>
+    <div class="stat-card"><div class="sv" style="color:var(--red3)">KES ${totalExp.toLocaleString()}</div><div class="sl">💸 Expenses</div></div>
+    <div class="stat-card"><div class="sv" style="color:var(--purple3)">KES ${totalWages.toLocaleString()}</div><div class="sl">👷 Wages</div></div>
+  </div>
+  <div class="profit-card ${profit>=0?'profit':'loss'}" style="background:${profit>=0?'linear-gradient(135deg,#1e3a1e,#2a2520)':'linear-gradient(135deg,#3a1e1e,#2a2520)'};border:1px solid ${profit>=0?'#3a7a4a':'var(--red2)'}">
+    <div class="pv" style="color:${profit>=0?'var(--green3)':'var(--red3)'}">${profit<0?'−':''}KES ${Math.abs(profit).toLocaleString()}</div>
+    <div class="pl">${profit>=0?'🟢 Net Profit':'🔴 Net Loss'} · Cash − Expenses − Wages</div>
+  </div>
+  <div class="total-bar"><span class="tbl">📦 Total Orders</span><span class="tbv">${orders.length}</span></div>
+  <button class="reset-btn" onclick="resetDay()">🗑️ Clear All Today's Data</button>`;
+}
+
+function renderCreditsTab(){
+  const pending=orders.filter(o=>(o.status==='credit'||o.status==='unpaid')&&Math.max(0,o.total-(o.partialPayments||[]).reduce((p,pp)=>p+pp.amount,0))>0);
+  if(!pending.length)return`<div class="no-data">No outstanding balances 🎉<br><span style="font-size:12px">Everyone is settled!</span></div>`;
+  const totalOwed=pending.reduce((s,o)=>s+Math.max(0,o.total-(o.partialPayments||[]).reduce((p,pp)=>p+pp.amount,0)),0);
+  let html=`<div style="margin-top:10px">
+    <div style="background:rgba(208,96,32,.12);border:1px solid var(--orange2);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center">
+      <span style="color:var(--orange3);font-weight:700">📋 Total Outstanding</span>
+      <span style="color:var(--gold2);font-weight:700;font-size:18px">KES ${totalOwed.toLocaleString()}</span>
+    </div>`;
+  pending.forEach(o=>{
+    const pps=o.partialPayments||[];
+    const paidSoFar=pps.reduce((s,p)=>s+p.amount,0);
+    const remaining=o.total-paidSoFar;
+    html+=`<div class="credit-card-item">
+      <div class="cci-top">
+        <span class="cci-name">${o.customer}</span>
+        <span class="cci-amt">KES ${remaining.toLocaleString()}</span>
+      </div>
+      <div class="cci-meta">Order #${o.id} · ${o.date} · ${payTypeLabels[o.status]}</div>
+      ${paidSoFar>0?`<div style="font-size:12px;color:var(--green3);margin-top:3px">✓ Paid: KES ${paidSoFar.toLocaleString()} / ${o.total.toLocaleString()}</div>`:''}
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">${o.items.map(i=>`${i.name}×${i.qty}`).join(', ')}</div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button onclick="openPpModal(${o.id})" class="add-partial-btn" style="width:auto;flex:1">💵 Add Payment</button>
+        <button onclick="settleFullOrder(${o.id})" class="cci-settle">✓ Settle All</button>
+      </div>
+    </div>`;
+  });
+  return html+`</div>`;
+}
+
+function renderExpensesTab(){
+  const expList=expenses.filter(e=>e.type==='expense');
+  const wageList=expenses.filter(e=>e.type==='wage');
+  const totalExp=expList.reduce((s,e)=>s+e.amount,0);
+  const totalWages=wageList.reduce((s,e)=>s+e.amount,0);
+  const showList=expSubTab==='expenses'?[...expList].reverse():[...wageList].reverse();
+  return`<div style="margin-top:10px">
+  <div class="exp-summary-row">
+    <div class="exp-stat"><div class="ev" style="color:var(--red3)">KES ${totalExp.toLocaleString()}</div><div class="el">💸 Expenses</div></div>
+    <div class="exp-stat"><div class="ev" style="color:var(--purple3)">KES ${totalWages.toLocaleString()}</div><div class="el">👷 Wages</div></div>
+    <div class="exp-stat"><div class="ev" style="color:var(--gold2)">KES ${(totalExp+totalWages).toLocaleString()}</div><div class="el">📊 Total</div></div>
+  </div>
+  <div style="background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid var(--border2)">
+    <div style="font-size:13px;font-weight:700;color:var(--gold2);margin-bottom:10px">${expSubTab==='expenses'?'💸 Add Expense':'👷 Add Wage'}</div>
+    <input class="inp" type="text" id="expName" placeholder="${expSubTab==='expenses'?'Description (Gas, Supplies...)':'Staff name'}">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+      <input class="inp" style="margin:0" type="number" id="expAmount" placeholder="Amount (KES)">
+      <input class="inp" style="margin:0" type="text" id="expNote" placeholder="Note">
+    </div>
+    <button onclick="addExpense()" style="width:100%;padding:11px;border:none;border-radius:9px;cursor:pointer;font-size:14px;font-weight:700;font-family:'Inter',sans-serif;color:#fff;background:${expSubTab==='expenses'?'var(--red2)':'var(--purple2)'}">${expSubTab==='expenses'?'➕ Add Expense':'➕ Add Wage'}</button>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:10px">
+    <button onclick="switchExpTab('expenses')" style="flex:1;padding:10px;border-radius:10px;border:1px solid ${expSubTab==='expenses'?'var(--gold)':'var(--border)'};background:${expSubTab==='expenses'?'var(--selected)':'var(--card)'};color:${expSubTab==='expenses'?'var(--gold2)':'var(--text)'};cursor:pointer;font-size:12px;font-weight:700;font-family:'Inter',sans-serif">💸 Expenses (${expList.length})</button>
+    <button onclick="switchExpTab('wages')" style="flex:1;padding:10px;border-radius:10px;border:1px solid ${expSubTab==='wages'?'var(--gold)':'var(--border)'};background:${expSubTab==='wages'?'var(--selected)':'var(--card)'};color:${expSubTab==='wages'?'var(--gold2)':'var(--text)'};cursor:pointer;font-size:12px;font-weight:700;font-family:'Inter',sans-serif">👷 Wages (${wageList.length})</button>
+  </div>
+  ${showList.length===0?`<div class="no-data">No ${expSubTab} recorded yet</div>`:''}
+  ${showList.map(e=>`
+    <div class="exp-list-item" style="border-left:3px solid ${e.type==='expense'?'var(--red2)':'var(--purple2)'}">
+      <div style="font-size:20px">${e.type==='expense'?'💸':'👷'}</div>
+      <div class="eli-info"><div class="eli-name">${e.name}</div><div class="eli-meta">${e.time}${e.note?' · '+e.note:''}</div></div>
+      <div style="font-weight:700;color:${e.type==='expense'?'var(--red3)':'var(--purple3)'}">KES ${e.amount.toLocaleString()}</div>
+      <button class="eli-del" onclick="deleteExpense(${e.id})">🗑️</button>
+    </div>`).join('')}
+  </div>`;
+}
+
+function switchExpTab(tab){expSubTab=tab;renderReport('expenses');}
+function addExpense(){
+  const name=document.getElementById('expName').value.trim(),amount=parseInt(document.getElementById('expAmount').value),note=document.getElementById('expNote').value.trim();
+  if(!name||!amount){alert('Enter name and amount');return;}
+  expenses.push({id:nextExpId++,type:expSubTab==='expenses'?'expense':'wage',name,amount,note,
+    time:new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),date:new Date().toLocaleDateString('en-US')});
+  save();renderReport('expenses');
+}
+function deleteExpense(id){if(!confirm('Delete this entry?'))return;expenses=expenses.filter(e=>e.id!==id);save();renderReport('expenses');}
+function deleteOrder(id){if(!confirm('Delete this order?'))return;orders=orders.filter(o=>o.id!==id);save();updateTopBar();renderReport(currentTab);}
+function markPaid(id){
+  const o=orders.find(o=>o.id===id);
+  if(o){
+    o.status='paid';
+    // If there's a remaining balance, add it as settled
+    const paidSoFar=(o.partialPayments||[]).reduce((s,p)=>s+p.amount,0);
+    const rem=o.total-paidSoFar;
+    if(rem>0){
+      if(!o.partialPayments)o.partialPayments=[];
+      o.partialPayments.push({amount:rem,note:'Settled',time:new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})});
+    }
+    save();updateTopBar();renderReport(currentTab);
+  }
+}
+function showInvoiceById(id){const o=orders.find(x=>x.id===id);if(o){closeReport();showInvoice(o);}}
+function resetDay(){
+  if(!confirm('Delete ALL data? Cannot be undone.'))return;
+  orders=[];expenses=[];nextOrderId=1000;save();updateTopBar();renderReport(currentTab);
+}
+
+// ══ INVOICE ══
+function showInvoice(order){
+  const sBg=payTypeColors[order.status]||'#2e7d52';
+  const sLabel=payTypeLabels[order.status]||'';
+  const rows=order.items.map(i=>`
+    <tr>
+      <td style="padding:6px 4px;border-bottom:1px solid #f0ebe0">${i.name}<div style="font-size:10px;color:#aaa">KES ${i.price.toLocaleString()}/unit</div></td>
+      <td class="inv-tc" style="padding:6px 4px;border-bottom:1px solid #f0ebe0">${i.qty}</td>
+      <td class="inv-tr" style="padding:6px 4px;border-bottom:1px solid #f0ebe0">${i.price.toLocaleString()}</td>
+      <td class="inv-tr" style="padding:6px 4px;border-bottom:1px solid #f0ebe0"><strong>${(i.price*i.qty).toLocaleString()}</strong></td>
+    </tr>`).join('');
+  const pps=order.partialPayments||[];
+  const paidSoFar=pps.reduce((s,p)=>s+p.amount,0);
+  const remaining=Math.max(0,order.total-paidSoFar);
+  const ppSection=pps.length>0?`
+    <div style="margin-top:10px;border-top:1px dashed #ccc;padding-top:8px">
+      <div style="font-size:11px;color:#888;font-weight:600;margin-bottom:6px">PAYMENTS RECEIVED</div>
+      ${pps.map(p=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f0ebe0"><span style="color:#555">${p.note||'Payment'} · ${p.time}</span><span style="color:#2e7d52;font-weight:700">+ KES ${p.amount.toLocaleString()}</span></div>`).join('')}
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-top:6px">
+        <span>Remaining Balance</span>
+        <span style="color:${remaining===0?'#2e7d52':'#d06020'}">${remaining===0?'✓ Fully Paid':'KES '+remaining.toLocaleString()}</span>
+      </div>
+    </div>`:'';
+  document.getElementById('invoiceContent').innerHTML=`
+    <div class="invoice-card">
+      <div class="inv-header"><div style="font-size:32px;margin-bottom:4px">🔥</div><h2>BBQ Biriani Corner</h2><p>Mombasa, Kenya</p></div>
+      <hr class="inv-divider">
+      <div class="inv-meta"><span>Order <strong>#${order.id}</strong></span><span>${order.date} — ${order.time}</span></div>
+      <div class="inv-meta"><span>Customer: <strong>${order.customer}</strong></span></div>
+      <div style="margin-top:6px"><span class="inv-badge" style="background:${sBg}">${sLabel}</span></div>
+      <hr class="inv-divider">
+      <table class="inv-table">
+        <thead><tr><th>Item</th><th class="inv-tc">Qty</th><th class="inv-tr">Unit</th><th class="inv-tr">Total</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      ${order.discount>0?`<div style="display:flex;justify-content:space-between;font-size:12px;color:#e05050;margin-top:4px;padding:0 2px"><span>🏷️ Discount</span><span>− KES ${order.discount.toLocaleString()}</span></div>`:''}
+      <div class="inv-total-row"><span style="font-size:14px;font-weight:700">TOTAL</span><span style="font-size:18px;font-weight:900;color:#c8963c">KES ${order.total.toLocaleString()}</span></div>
+      ${ppSection}
+      <div class="inv-footer">Thank you for dining with us! 🙏<br><strong>BBQ Biriani Corner</strong></div>
+    </div>
+    <button class="inv-print-btn" onclick="printInvoice(${order.id})">🖨️ Print Invoice</button>
+    <button class="inv-close-btn" onclick="closeInvoice()">✕ Close</button>`;
+  document.getElementById('invoiceModal').classList.remove('hidden');
+}
+function closeInvoice(){document.getElementById('invoiceModal').classList.add('hidden');}
+function printInvoice(id){
+  const order=orders.find(o=>o.id===id);if(!order)return;
+  const sBg=payTypeColors[order.status]||'#2e7d52';
+  const sLabel=payTypeLabels[order.status]||'';
+  const rows=order.items.map(i=>`<tr>
+    <td style="padding:7px 4px;border-bottom:1px solid #f0ebe0">${i.name}<div style="font-size:10px;color:#aaa">KES ${i.price.toLocaleString()}/unit</div></td>
+    <td style="padding:7px 4px;text-align:center;border-bottom:1px solid #f0ebe0">${i.qty}</td>
+    <td style="padding:7px 4px;text-align:right;border-bottom:1px solid #f0ebe0">${i.price.toLocaleString()}</td>
+    <td style="padding:7px 4px;text-align:right;border-bottom:1px solid #f0ebe0"><strong>${(i.price*i.qty).toLocaleString()}</strong></td>
+  </tr>`).join('');
+  const pps=order.partialPayments||[];
+  const paidSoFar=pps.reduce((s,p)=>s+p.amount,0);
+  const remaining=Math.max(0,order.total-paidSoFar);
+  const ppPrint=pps.length>0?`
+    <hr style="border:none;border-top:1px dashed #ccc;margin:10px 0">
+    <div style="font-size:11px;color:#888;font-weight:600;margin-bottom:4px">PAYMENTS RECEIVED</div>
+    ${pps.map(p=>`<div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0"><span>${p.note||'Payment'} · ${p.time}</span><span style="color:#2e7d52;font-weight:700">+KES ${p.amount.toLocaleString()}</span></div>`).join('')}
+    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-top:6px;padding-top:4px;border-top:1px dashed #ccc">
+      <span>Remaining</span><span style="color:${remaining===0?'#2e7d52':'#d06020'}">${remaining===0?'Fully Settled':'KES '+remaining.toLocaleString()}</span>
+    </div>`:''
+  const area=document.getElementById('printOnlyArea');
+  area.innerHTML=`<div style="font-family:'Inter',sans-serif;max-width:400px;margin:0 auto;padding:20px;background:#fff">
+    <div style="text-align:center;margin-bottom:14px">
+      <div style="font-size:34px">🔥</div>
+      <div style="font-size:19px;font-weight:900">BBQ Biriani Corner</div>
+      <div style="font-size:11px;color:#aaa">Mombasa, Kenya</div>
+    </div>
+    <hr style="border:none;border-top:1px dashed #ccc;margin:12px 0">
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#555;margin-bottom:3px"><span>Order <strong>#${order.id}</strong></span><span>${order.date} — ${order.time}</span></div>
+    <div style="font-size:12px;color:#555;margin-bottom:5px">Customer: <strong>${order.customer}</strong></div>
+    <span style="display:inline-block;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;background:${sBg};color:#fff">${sLabel}</span>
+    <hr style="border:none;border-top:1px dashed #ccc;margin:12px 0">
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead><tr>
+        <th style="padding:5px 3px;border-bottom:2px solid #e8e0d0;text-align:left;color:#999">Item</th>
+        <th style="padding:5px 3px;border-bottom:2px solid #e8e0d0;text-align:center;color:#999">Qty</th>
+        <th style="padding:5px 3px;border-bottom:2px solid #e8e0d0;text-align:right;color:#999">Unit</th>
+        <th style="padding:5px 3px;border-bottom:2px solid #e8e0d0;text-align:right;color:#999">Total</th>
+      </tr></thead><tbody>${rows}</tbody>
+    </table>
+    ${order.discount>0?`<div style="display:flex;justify-content:space-between;font-size:12px;color:#e05050;margin-top:4px"><span>🏷️ Discount</span><span>− KES ${order.discount.toLocaleString()}</span></div>`:''}
+    <div style="display:flex;justify-content:space-between;align-items:center;background:#f9f5ef;border-radius:9px;padding:11px 14px;margin-top:10px">
+      <span style="font-size:14px;font-weight:800">TOTAL</span>
+      <span style="font-size:19px;font-weight:900;color:#c8963c">KES ${order.total.toLocaleString()}</span>
+    </div>
+    ${ppPrint}
+    <div style="text-align:center;font-size:11px;color:#bbb;margin-top:14px;line-height:1.8">Thank you for dining with us! 🙏<br><strong style="color:#999">BBQ Biriani Corner</strong></div>
+  </div>`;
+  area.style.display='block';
+  setTimeout(()=>{window.print();setTimeout(()=>{area.style.display='none';area.innerHTML='';},500);},150);
+}
+
+// ══ INIT ══
+document.getElementById('orderIdDisplay').textContent='#'+nextOrderId;
+renderMenu();renderOrder();updateTopBar();
+</script>
+</body>
+</html>
